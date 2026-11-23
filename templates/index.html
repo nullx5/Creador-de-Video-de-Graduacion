@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Creador de Video de Graduación</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="glow glow-a"></div>
+  <div class="glow glow-b"></div>
+
+  <header class="top">
+    <div class="badge">🎓</div>
+    <div>
+      <h1>Creador de Video de Graduación</h1>
+      <p>Sube tus fotos y tu música. El video se arma solo, con transiciones y títulos.</p>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2><span class="step">1</span> Fotos</h2>
+      <div id="imgDrop" class="dropzone">
+        <input type="file" id="imgInput" accept="image/*" multiple hidden>
+        <div class="dz-icon">🖼️</div>
+        <p><strong>Arrastra tus fotos</strong> o haz clic para elegirlas</p>
+        <small>JPG, PNG, WEBP · se usan en el orden de la lista</small>
+      </div>
+      <div id="imgList" class="thumbs"></div>
+      <p id="imgHint" class="hint">Aún no hay fotos.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">2</span> Música</h2>
+      <div id="audDrop" class="dropzone">
+        <input type="file" id="audInput" accept="audio/*" multiple hidden>
+        <div class="dz-icon">🎵</div>
+        <p><strong>Arrastra tus canciones</strong> o haz clic para elegirlas</p>
+        <small>MP3, WAV, M4A · se reproducen en orden y en bucle</small>
+      </div>
+      <div id="audList" class="audios"></div>
+      <p id="audHint" class="hint">Aún no hay música.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">3</span> Ajustes</h2>
+
+      <label class="field">
+        <span>Duración total <b id="durLabel">6:00</b></span>
+        <input type="range" id="duration" min="60" max="900" step="5" value="360">
+      </label>
+      <div class="chips" id="durChips">
+        <button type="button" data-sec="180">3 min</button>
+        <button type="button" data-sec="240">4 min</button>
+        <button type="button" data-sec="300">5 min</button>
+        <button type="button" data-sec="360" class="on">6 min</button>
+      </div>
+
+      <div class="row">
+        <label class="field">
+          <span>Estilo de transiciones</span>
+          <select id="style">
+            <option value="llamativo">Llamativo</option>
+            <option value="clasico">Clásico</option>
+            <option value="suave">Suave</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Calidad</span>
+          <select id="resolution">
+            <option value="1080">1080p (mejor)</option>
+            <option value="720">720p (más rápido)</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Duración de cada transición <b id="transLabel">1.5 s</b></span>
+        <input type="range" id="transition" min="0.5" max="3" step="0.1" value="1.5">
+      </label>
+
+      <div class="row">
+        <label class="field">
+          <span>Título inicial</span>
+          <input type="text" id="title" value="GRADUACIÓN" maxlength="40">
+        </label>
+        <label class="field">
+          <span>Subtítulo</span>
+          <input type="text" id="subtitle" value="PREESCOLAR 2026" maxlength="40">
+        </label>
+      </div>
+      <div class="row">
+        <label class="field">
+          <span>Título final</span>
+          <input type="text" id="outro_title" value="¡FELICIDADES!" maxlength="40">
+        </label>
+        <label class="field">
+          <span>Subtítulo final</span>
+          <input type="text" id="outro_subtitle" value="Un recuerdo para siempre" maxlength="40">
+        </label>
+      </div>
+    </section>
+
+    <section class="card action">
+      <h2><span class="step">4</span> Crear</h2>
+      <button id="go" class="primary" disabled>Crear video</button>
+      <p class="hint">El render se hace en tu equipo. Un video de 6 min tarda unos 7–10 min.</p>
+
+      <div id="progressBox" class="progress-box hidden">
+        <div class="progress-head">
+          <span id="stage">Preparando…</span>
+          <span id="pct">0%</span>
+        </div>
+        <div class="bar"><div id="bar" class="fill"></div></div>
+        <p class="hint" id="elapsed">0:00</p>
+        <p class="error hidden" id="error"></p>
+      </div>
+
+      <div id="result" class="result hidden">
+        <video id="player" controls playsinline></video>
+        <div class="result-actions">
+          <a id="download" class="primary link" download>Descargar video</a>
+          <button id="again" type="button" class="ghost">Crear otro</button>
+        </div>
+        <p class="hint" id="resultInfo"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
